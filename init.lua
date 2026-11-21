@@ -62,6 +62,7 @@ require("lazy").setup({
     {'hrsh7th/cmp-nvim-lsp'},
     {'hrsh7th/nvim-cmp'},
     {'sindrets/diffview.nvim'}, 
+    {'vgaspary/jjdiff.nvim'},
     {
       'neovim/nvim-lspconfig',
       lazy = false,
