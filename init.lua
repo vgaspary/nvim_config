@@ -328,6 +328,20 @@ end
 ----- LSP stuff -------
 -----------------------
 
+-- Guard against LSP servers returning JSON null (vim.NIL userdata) for sortText/label
+local function completion_sort_key(entry)
+  local item = vim.tbl_get(entry, 'user_data', 'nvim', 'lsp', 'completion_item')
+  if type(item) == 'table' then
+    if type(item.sortText) == 'string' then
+      return item.sortText
+    end
+    if type(item.label) == 'string' then
+      return item.label
+    end
+  end
+  return type(entry.word) == 'string' and entry.word or ''
+end
+
 -- Attach keybindings when an LSP server attaches to a buffer
 vim.api.nvim_create_autocmd('LspAttach', {
   desc = 'LSP keybindings',
@@ -348,7 +362,12 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
     local client = vim.lsp.get_client_by_id(event.data.client_id)
     if client and client:supports_method('textDocument/completion') then
-      vim.lsp.completion.enable(true, client.id, event.buf, { autotrigger = true })
+      vim.lsp.completion.enable(true, client.id, event.buf, {
+        autotrigger = true,
+        cmp = function(a, b)
+          return completion_sort_key(a) < completion_sort_key(b)
+        end,
+      })
       vim.keymap.set('i', '<C-Space>', function()
         vim.lsp.completion.get()
       end, opts)
