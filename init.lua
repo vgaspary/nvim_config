@@ -128,10 +128,10 @@ require("lazy").setup({
           mode = "n",
           body = "<C-w>r",
           heads = {
-            { "j", "<C-w>+" },
-            { "k", "<C-w>-" },
-            { "h", "<C-w><" },
-            { "l", "<C-w>>" },
+            { "j", "5<C-w>+" },
+            { "k", "5<C-w>-" },
+            { "h", "5<C-w><" },
+            { "l", "5<C-w>>" },
             { "<Esc>", nil, { exit = true } },
             { "<CR>", nil, { exit = true } },
           }
