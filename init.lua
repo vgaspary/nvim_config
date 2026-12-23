@@ -86,6 +86,7 @@ require("lazy").setup({
 		{ "williamboman/mason-lspconfig.nvim" },
 		{ "sindrets/diffview.nvim" },
 		{ "vgaspary/jjdiff.nvim" },
+		{ "vgaspary/binspect.nvim" },
 		{
 			"neovim/nvim-lspconfig",
 			lazy = false,
